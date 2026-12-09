@@ -1,0 +1,552 @@
+/* ============================================================
+   ORRERY — app shell styles (M0)
+   Layout + card system from the signed-off ethereal mockup.
+   ============================================================ */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  background: var(--void);
+}
+
+body {
+  font-family: var(--font);
+  color: var(--star);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  min-height: 100dvh;
+}
+
+#root {
+  position: relative;
+  min-height: 100dvh;
+}
+
+/* starfield canvas sits behind everything */
+.starfield {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.wrap {
+  position: relative;
+  z-index: 1;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: max(28px, env(safe-area-inset-top)) clamp(18px, 4vw, 48px) 48px;
+}
+
+/* ---------- top bar ---------- */
+.top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+.mark {
+  font-size: 20px;
+  letter-spacing: 0.34em;
+  font-weight: 600;
+  background: linear-gradient(90deg, #fff, var(--pink-soft) 60%, var(--moon-soft));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  user-select: none;
+}
+.ring {
+  width: 26px;
+  height: 26px;
+  position: relative;
+  flex: none;
+}
+.ring i {
+  position: absolute;
+  border-radius: 50%;
+  border: 1.5px solid var(--line-2);
+}
+.ring i:nth-child(1) {
+  inset: 0;
+}
+.ring i:nth-child(2) {
+  inset: 6px;
+  border-color: rgba(175, 182, 255, 0.5);
+}
+.ring i:nth-child(3) {
+  inset: 11px;
+  background: var(--pink);
+  border: 0;
+  box-shadow: 0 0 12px var(--pink);
+}
+.spacer {
+  flex: 1;
+}
+.pill {
+  font-size: 13px;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  letter-spacing: 0.02em;
+  backdrop-filter: blur(var(--blur-card));
+  white-space: nowrap;
+}
+.pill b {
+  color: var(--star);
+  font-weight: 600;
+}
+.btn-add {
+  background: var(--pink);
+  color: #fff;
+  font-weight: 700;
+  border: 0;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 0 26px rgba(255, 156, 203, 0.5);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.btn-add:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 34px rgba(255, 156, 203, 0.65);
+}
+.btn-add:active {
+  transform: translateY(0);
+  background: var(--pink-deep);
+}
+
+/* ---------- greeting ---------- */
+.hello {
+  margin: 4px 2px 26px;
+}
+.hello h1 {
+  font-size: clamp(30px, 5vw, 46px);
+  font-weight: 300;
+  letter-spacing: 0.01em;
+  line-height: 1.08;
+}
+.hello h1 b {
+  font-weight: 600;
+  background: linear-gradient(92deg, var(--pink), var(--moon-soft));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hello p {
+  font-size: 16px;
+  color: var(--muted);
+  margin-top: 10px;
+  letter-spacing: 0.01em;
+}
+.hello p u {
+  color: var(--moon);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(175, 182, 255, 0.4);
+}
+
+/* ---------- grid ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 22px;
+  align-items: start;
+}
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+@media (max-width: 860px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- card ---------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 24px 26px;
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(var(--blur-card));
+}
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.card-head h3 {
+  font-size: 12px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--dim);
+  font-weight: 600;
+}
+.card-head .sector {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--moon);
+  box-shadow: 0 0 10px var(--moon);
+  flex: none;
+}
+.card-head .more {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--dim);
+  letter-spacing: 0.14em;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+.card-head .more:hover {
+  color: var(--muted);
+}
+
+/* empty state shared by modules in M0 */
+.empty {
+  color: var(--dim);
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 8px 0 2px;
+}
+.empty .cta {
+  color: var(--moon);
+  cursor: pointer;
+  border-bottom: 1px solid rgba(175, 182, 255, 0.4);
+}
+
+/* ---------- agenda ---------- */
+.ev {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+.ev:last-child {
+  border-bottom: 0;
+}
+.ev .dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: none;
+  box-shadow: 0 0 12px currentColor;
+}
+.ev .t {
+  font-size: 16px;
+  color: var(--star);
+  font-weight: 400;
+}
+.ev .s {
+  font-size: 12.5px;
+  color: var(--dim);
+  margin-top: 2px;
+}
+.ev .time {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  letter-spacing: 0.02em;
+}
+.ev.now {
+  position: relative;
+}
+.ev.now::before {
+  content: "NOW";
+  position: absolute;
+  left: -2px;
+  top: -9px;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  color: var(--moon);
+  font-weight: 700;
+}
+.ev.now .t {
+  color: var(--moon-soft);
+}
+
+/* ---------- tasks ---------- */
+.task {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+}
+.task:last-child {
+  border-bottom: 0;
+}
+.box {
+  width: 19px;
+  height: 19px;
+  border-radius: 7px;
+  border: 1.5px solid var(--line-2);
+  flex: none;
+  cursor: pointer;
+  background: none;
+  padding: 0;
+  position: relative;
+}
+.box.done {
+  background: var(--pink);
+  border-color: var(--pink);
+  box-shadow: 0 0 12px rgba(255, 156, 203, 0.5);
+}
+.box.done::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 2px;
+  width: 5px;
+  height: 10px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(42deg);
+}
+.task .t {
+  font-size: 15.5px;
+}
+.task.done .t {
+  color: var(--dim);
+  text-decoration: line-through;
+}
+.tag {
+  margin-left: auto;
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  letter-spacing: 0.08em;
+  font-weight: 600;
+}
+.tag.hi {
+  color: var(--gold);
+  background: rgba(247, 206, 138, 0.12);
+  border: 1px solid rgba(247, 206, 138, 0.3);
+}
+.tag.lo {
+  color: var(--moon);
+  background: rgba(175, 182, 255, 0.1);
+  border: 1px solid rgba(175, 182, 255, 0.26);
+}
+
+/* ---------- goal constellation ---------- */
+.constel {
+  position: relative;
+  height: 150px;
+  margin: 2px 0 6px;
+}
+.constel svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.node {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: rgba(123, 116, 158, 0.5);
+  border: 1px solid var(--line-2);
+  transform: translate(-50%, -50%);
+}
+.node.lit {
+  background: var(--pink);
+  border-color: var(--pink);
+  box-shadow: 0 0 16px var(--pink);
+}
+.node.now {
+  background: var(--moon);
+  border-color: var(--moon);
+  box-shadow: 0 0 18px var(--moon);
+}
+.glabel {
+  font-size: 14px;
+  color: var(--muted);
+}
+.glabel b {
+  color: var(--star);
+  font-weight: 600;
+}
+.gmeta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: var(--dim);
+  margin-top: 5px;
+}
+.gmeta .gold {
+  color: var(--gold);
+}
+
+/* ---------- finances ---------- */
+.fin-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.bals {
+  display: flex;
+  gap: 26px;
+  flex-wrap: wrap;
+}
+.bal .k {
+  font-size: 12px;
+  color: var(--dim);
+  letter-spacing: 0.06em;
+}
+.bal .v {
+  font-size: 25px;
+  font-weight: 300;
+  margin-top: 3px;
+  color: var(--star);
+}
+.bal .v.grad {
+  background: linear-gradient(90deg, var(--moon-soft), var(--pink-soft));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 500;
+}
+.eye {
+  background: none;
+  border: 1px solid var(--line);
+  color: var(--dim);
+  border-radius: var(--radius-pill);
+  padding: 6px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  flex: none;
+}
+.eye:hover {
+  color: var(--muted);
+  border-color: var(--line-2);
+}
+.masked {
+  letter-spacing: 0.1em;
+}
+.bar {
+  height: 12px;
+  border-radius: 9px;
+  background: rgba(123, 116, 158, 0.22);
+  overflow: hidden;
+  margin: 16px 0 8px;
+  border: 1px solid var(--line);
+}
+.bar > span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--moon), var(--pink));
+  box-shadow: 0 0 18px rgba(255, 156, 203, 0.4);
+}
+.bar.lilac > span {
+  background: linear-gradient(90deg, var(--lilac), var(--pink));
+}
+.fin-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+.fin-row b {
+  color: var(--star);
+  font-weight: 600;
+}
+.bill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 14px;
+}
+.bill .d {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: none;
+  box-shadow: 0 0 10px currentColor;
+}
+.bill .time {
+  margin-left: auto;
+  color: var(--dim);
+  font-size: 12.5px;
+}
+
+/* ---------- notes + links ---------- */
+.note {
+  font-size: 14.5px;
+  color: var(--muted);
+  line-height: 1.5;
+  padding: 12px 14px;
+  border-radius: var(--radius-chip);
+  background: rgba(175, 182, 255, 0.06);
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--moon);
+}
+.note + .note {
+  margin-top: 11px;
+}
+.note b {
+  color: var(--star);
+  font-weight: 600;
+}
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin-top: 14px;
+}
+.lk {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 14.5px;
+  color: var(--moon-soft);
+  text-decoration: none;
+}
+.lk:hover {
+  color: var(--star);
+}
+.lk .fav {
+  width: 16px;
+  height: 16px;
+  border-radius: 5px;
+  background: linear-gradient(135deg, var(--moon), var(--lilac));
+  flex: none;
+}
+.lk .host {
+  color: var(--muted);
+}
+
+/* ---------- footer ---------- */
+.foot {
+  margin-top: 30px;
+  color: var(--dim);
+  font-size: 12.5px;
+  letter-spacing: 0.03em;
+  text-align: center;
+}
+
+/* ---------- motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

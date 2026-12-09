@@ -1,0 +1,54 @@
+/* ============================================================
+   ORRERY — "Ethereal" design tokens
+   Source of truth: the signed-off dashboard mockup
+   (projects/life-dashboard/mockup.html, approved by Allysa 2026-12-09).
+   Teal retired → Moonlight periwinkle. Pink primary, gold streaks,
+   lilac for long-term / nebula glow.
+   ============================================================ */
+:root {
+  /* surfaces */
+  --void: #06050e; /* page void (behind the app)        */
+  --space: #0d0b1a; /* app background                    */
+  --surface: rgba(32, 27, 60, 0.46); /* frosted card     */
+  --surface-2: rgba(42, 35, 78, 0.55); /* raised panel   */
+  --line: rgba(173, 160, 230, 0.14); /* hairline         */
+  --line-2: rgba(173, 160, 230, 0.26); /* divider        */
+
+  /* text */
+  --star: #f1eeff; /* primary text (starlight)           */
+  --muted: #b7b1db; /* secondary text                    */
+  --dim: #7b749e; /* captions / labels                   */
+
+  /* accents */
+  --pink: #ff9ccb; /* PRIMARY — nebula pink              */
+  --pink-soft: #ffc2e0; /* pink soft / glow core         */
+  --pink-deep: #e26aa6; /* pink pressed / ring           */
+  --moon: #afb6ff; /* SECONDARY — moonlight (was teal)   */
+  --moon-soft: #cbd2ff; /* moonlight soft                */
+  --gold: #f7ce8a; /* TERTIARY — star-gold, streaks      */
+  --lilac: #c6a9f2; /* nebula glow / long-term goals     */
+  --alert: #ff7d9a; /* over-budget / overdue             */
+  --ink: #2a0a1c; /* text on pink                        */
+
+  /* glow washes (radial-gradient stops for the nebula) */
+  --glow-pink: rgba(255, 156, 203, 0.12);
+  --glow-moon: rgba(175, 182, 255, 0.1);
+  --glow-lilac: rgba(198, 169, 242, 0.07);
+  --glow-gold: rgba(247, 206, 138, 0.05);
+
+  /* geometry */
+  --radius-card: 22px;
+  --radius-pill: 999px;
+  --radius-chip: 13px;
+  --blur-card: 8px;
+
+  /* type */
+  --font: "Avenir Next", "Helvetica Neue", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, sans-serif;
+  --font-mono: "SF Mono", Menlo, Consolas, monospace;
+
+  /* layout */
+  --maxw: 1200px;
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset,
+    0 20px 50px -30px rgba(0, 0, 0, 0.8);
+}
